@@ -46,6 +46,7 @@ const I18N_FALLBACK = {
     siteTitle: "مدرب ABCDE للفرز الطارئ",
     navHome: "الرئيسية",
     navLib: "المكتبة",
+    navTraining: "وضع التدريب",
     navTriage: "فرز الطوارئ (ESI)",
     langBtn: "English",
     themeToDark: "داكن",
@@ -82,6 +83,7 @@ const I18N_FALLBACK = {
     siteTitle: "ABCDE Triage Coach",
     navHome: "Home",
     navLib: "Library",
+    navTraining: "Training Mode",
     navTriage: "ED Triage (ESI)",
     langBtn: "العربية",
     themeToDark: "Dark",
@@ -345,7 +347,7 @@ const LIBRARY_EN = {
             "Elevate the limb if safe and monitor closely for dizziness or pale skin.",
             "Seek urgent medical care even for wounds that appear modest."
           ],
-          note: "Anticoagulant medications significantly increase bleeding risk from minor cuts or bumps."
+          note: "Anticoulant medications significantly increase bleeding risk from minor cuts or bumps."
         }
       }
     },
@@ -1157,6 +1159,7 @@ function route() {
     if (page === "library" || page === "reference") showLibrary();
     else if (page === "section") showSection(id);
     else if (page === "topic") showTopic(id);
+    else if (page === "training" && typeof showTrainingMode === "function") showTrainingMode();
     else if (page === "triage" && typeof showSmartTriage === "function") showSmartTriage();
     else showHome();
   } catch (err) {
