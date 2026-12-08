@@ -46,6 +46,7 @@ const I18N_FALLBACK = {
     siteTitle: "مدرب ABCDE للفرز الطارئ",
     navHome: "الرئيسية",
     navLib: "المكتبة",
+    navTriage: "فرز الطوارئ (ESI)",
     langBtn: "English",
     themeToDark: "داكن",
     themeToLight: "فاتح",
@@ -81,6 +82,7 @@ const I18N_FALLBACK = {
     siteTitle: "ABCDE Triage Coach",
     navHome: "Home",
     navLib: "Library",
+    navTriage: "ED Triage (ESI)",
     langBtn: "العربية",
     themeToDark: "Dark",
     themeToLight: "Light",
@@ -1155,6 +1157,7 @@ function route() {
     if (page === "library" || page === "reference") showLibrary();
     else if (page === "section") showSection(id);
     else if (page === "topic") showTopic(id);
+    else if (page === "triage" && typeof showSmartTriage === "function") showSmartTriage();
     else showHome();
   } catch (err) {
     console.error("Route error:", err);
